@@ -15,9 +15,13 @@ cp "$SRC/CLAUDE.md" ~/.claude/CLAUDE.md
 
 claude plugin marketplace add "$SRC" || echo "WARN: marketplace titus-mods"
 claude plugin marketplace add DietrichGebert/ponytail || echo "WARN: marketplace ponytail"
-for p in planung-teuer@titus-mods kosten-qualitaet@titus-mods github-minuten@titus-mods uebergabe-mod@titus-mods ponytail@ponytail; do
+claude plugin marketplace add openai/codex-plugin-cc || echo "WARN: marketplace openai-codex"
+for p in planung-teuer@titus-mods kosten-qualitaet@titus-mods github-minuten@titus-mods uebergabe-mod@titus-mods ponytail@ponytail codex@openai-codex; do
   claude plugin install "$p" --scope user || echo "WARN: $p fehlgeschlagen"
 done
+
+# Codex-CLI für das Codex-Plugin; Login (ChatGPT-Konto) nur lokal per `codex login`, nie auth.json in die Cloud
+npm install -g @openai/codex || echo "WARN: codex-cli"
 
 # Fremd-Skills in aktueller Upstream-Version
 add Leonxlnx/taste-skill --skill design-taste-frontend
