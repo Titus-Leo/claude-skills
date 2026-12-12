@@ -13,7 +13,11 @@ mkdir -p ~/.claude/skills
 cp -r "$SRC"/skills/. ~/.claude/skills/
 cp "$SRC/CLAUDE.md" ~/.claude/CLAUDE.md
 
-claude plugin marketplace add "$SRC" || echo "WARN: marketplace titus-mods"
+# Marketplace aus einer dauerhaften Kopie: ein Klon unter /tmp verschwindet beim Neustart (Server-Container), die Mods fielen dann aus
+MODS="$HOME/.claude/titus-mods"
+if [ "$SRC" != "$MODS" ]; then rm -rf "$MODS"; mkdir -p "$MODS"; cp -r "$SRC/.claude-plugin" "$SRC/mods" "$MODS/"; fi
+claude plugin marketplace remove titus-mods >/dev/null 2>&1
+claude plugin marketplace add "$MODS" || echo "WARN: marketplace titus-mods"
 claude plugin marketplace add DietrichGebert/ponytail || echo "WARN: marketplace ponytail"
 claude plugin marketplace add openai/codex-plugin-cc || echo "WARN: marketplace openai-codex"
 for p in planung-teuer@titus-mods kosten-qualitaet@titus-mods github-minuten@titus-mods uebergabe-mod@titus-mods ponytail@ponytail codex@openai-codex; do
@@ -21,7 +25,9 @@ for p in planung-teuer@titus-mods kosten-qualitaet@titus-mods github-minuten@tit
 done
 
 # Codex-CLI für das Codex-Plugin; Login (ChatGPT-Konto) nur lokal per `codex login`, nie auth.json in die Cloud
-npm install -g @openai/codex || echo "WARN: codex-cli"
+# Ohne Schreibrecht auf das globale npm (Server-Container, uid 10080) überspringen: dort sperrt der Filter OpenAI ohnehin
+if [ -w "$(npm prefix -g 2>/dev/null)/lib/node_modules" ]; then npm install -g @openai/codex || echo "WARN: codex-cli"
+else echo "INFO: codex-cli übersprungen (npm global nicht beschreibbar)"; fi
 
 # Fremd-Skills in aktueller Upstream-Version
 add Leonxlnx/taste-skill --skill design-taste-frontend
@@ -34,5 +40,7 @@ add https://github.com/cloudflare/security-audit-skill --skill security-audit
 add Jakeschincariol/instagram-agent-skill
 
 # Agent-Reach (YouTube-Transkripte, GitHub, Reddit, X …); nie von PyPI, dort liegt ein fremdes Paket
+export PATH="$HOME/.local/bin:$PATH"
+if ! curl -fsS --max-time 5 -o /dev/null https://pypi.org/simple/ 2>/dev/null; then echo "INFO: agent-reach übersprungen (pypi.org nicht erreichbar)"; exit 0; fi
 command -v uv >/dev/null || pip install --user uv
 uv tool install https://github.com/Panniantong/Agent-Reach/releases/latest/download/agent-reach.zip && agent-reach setup || echo "WARN: agent-reach"
