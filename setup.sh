@@ -27,7 +27,11 @@ done
 
 # /watch nur lokal: mit Gemini-Schlüssel ginge das ganze Video an Google (Gratis-Stufe darf trainieren)
 mkdir -p ~/.config/watch
-grep -q '^WATCH_ENGINE=' ~/.config/watch/.env 2>/dev/null || { echo 'WATCH_ENGINE=local' >> ~/.config/watch/.env; chmod 600 ~/.config/watch/.env; }
+# Backend none: sonst nimmt /watch Groq-/OpenAI-Schlüssel auch aus einer .env im Arbeitsordner und schickt Audio raus
+for kv in WATCH_ENGINE=local WATCH_WHISPER_BACKEND=none; do
+  grep -q "^${kv%%=*}=" ~/.config/watch/.env 2>/dev/null || echo "$kv" >> ~/.config/watch/.env
+done
+chmod 600 ~/.config/watch/.env
 
 # Codex-CLI für das Codex-Plugin; Login (ChatGPT-Konto) nur lokal per `codex login`, nie auth.json in die Cloud
 # Ohne Schreibrecht auf das globale npm (Server-Container, uid 10080) überspringen: dort sperrt der Filter OpenAI ohnehin
