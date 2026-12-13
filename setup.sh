@@ -20,9 +20,14 @@ claude plugin marketplace remove titus-mods >/dev/null 2>&1
 claude plugin marketplace add "$MODS" || echo "WARN: marketplace titus-mods"
 claude plugin marketplace add DietrichGebert/ponytail || echo "WARN: marketplace ponytail"
 claude plugin marketplace add openai/codex-plugin-cc || echo "WARN: marketplace openai-codex"
-for p in planung-teuer@titus-mods kosten-qualitaet@titus-mods github-minuten@titus-mods uebergabe-mod@titus-mods ponytail@ponytail codex@openai-codex; do
+claude plugin marketplace add bradautomates/claude-video || echo "WARN: marketplace claude-video"
+for p in planung-teuer@titus-mods kosten-qualitaet@titus-mods github-minuten@titus-mods uebergabe-mod@titus-mods ponytail@ponytail codex@openai-codex watch@claude-video; do
   claude plugin install "$p" --scope user || echo "WARN: $p fehlgeschlagen"
 done
+
+# /watch nur lokal: mit Gemini-Schlüssel ginge das ganze Video an Google (Gratis-Stufe darf trainieren)
+mkdir -p ~/.config/watch
+grep -q '^WATCH_ENGINE=' ~/.config/watch/.env 2>/dev/null || { echo 'WATCH_ENGINE=local' >> ~/.config/watch/.env; chmod 600 ~/.config/watch/.env; }
 
 # Codex-CLI für das Codex-Plugin; Login (ChatGPT-Konto) nur lokal per `codex login`, nie auth.json in die Cloud
 # Ohne Schreibrecht auf das globale npm (Server-Container, uid 10080) überspringen: dort sperrt der Filter OpenAI ohnehin
