@@ -33,6 +33,15 @@ Vokabular, keine Aufforderung. Standard ist **kein Effekt**. Ein Effekt kommt nu
 | Masken-Reveal | nie scrollgesteuert, Inhalt ohne JS sichtbar |
 | Carousel depth | Pause, Tastatur, kein Autoplay, Tiefe bei reduzierter Bewegung aus |
 | Avatar-Fan-out | nur mit echten Fotos |
+| Spinner wird Haken | Knopf behält die Breite, Ergebnis zusätzlich als Text, Fehler ebenso sichtbar |
+| Halten zum Bestätigen (Balken füllt sich) | nur für Folgenschweres, Tastatur und Screenreader brauchen einen normalen Weg (WCAG 2.5.1) |
+| Wischen zum Bestätigen | wie Halten: immer auch ein Knopf |
+| Wackeln bei falscher Eingabe | einmal, kurz, Fehlertext bleibt stehen, bei reduzierter Bewegung nur Text |
+| „Kopiert“ kurz anzeigen | etwa 1 bis 2 s, Ansage über Live-Region |
+| Gesperrter Knopf nennt den Grund | Grund als sichtbarer Text oder `aria-describedby`, nicht nur Tooltip |
+| Plus öffnet wenige Aktionen | höchstens drei, mit Text, Escape schließt, Fokus zurück |
+| Federnder Schalter | echter Schalter (`role=switch`), Zustand auch ohne Bewegung erkennbar |
+| Herz mit Pop (und Vibration) | Pop klein, Vibration nur wo das Gerät es kann und nie als einzige Rückmeldung |
 
 ## Kennen, nicht bauen
 
@@ -50,4 +59,4 @@ Liquid glass (Glassmorphism), Glass shatter, Flashlight mode (versteckt Inhalt),
 8. Keine neue Bibliothek ohne Rückfrage (Automatisierung: Lizenzprüfung). Keinen Code aus Reels kopieren.
 9. Prüfen: axe, Playwright mit `reducedMotion: 'reduce'`, ein Bild ohne JS, `ui-pruefer`.
 
-Quelle: Reels, die Titus am 20.12.2026 geschickt hat, eingeordnet mit Zweitprüfung. Namen aus Reels sind keine festen Fachbegriffe.
+Quelle: Reels, die Titus am 20.12.2026 geschickt hat (Knopf-Rückmeldungen aus einem weiteren Reel am selben Tag), eingeordnet mit Zweitprüfung. Namen aus Reels sind keine festen Fachbegriffe.
