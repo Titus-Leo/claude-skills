@@ -17,6 +17,10 @@ Fremd:
 - `codex@openai-codex` – Codex aus Claude Code: `/codex:review`, `/codex:adversarial-review`, `/codex:rescue` (Zweitmeinung, läuft über das ChatGPT-Abo). Braucht `npm i -g @openai/codex` und `codex login`; Login nur lokal. Nur Code und C0/C1-Inhalte (kein DPA im Plus-Abo), ChatGPT-Training aus. Seit 03.12.2026.
 - `watch@claude-video` – `/watch`: Video-Link oder Datei → Standbilder mit Zeitstempel + Transkript (MIT, geprüft 13.12.2026). Nur `WATCH_ENGINE=local` und `WATCH_WHISPER_BACKEND=none` (setzt `setup.sh` in `~/.config/watch/.env`; ohne Untertitel gibt es dann nur Bilder, kein Transkript), keinen `GEMINI_API_KEY` eintragen: sonst geht das ganze Video an Google. Braucht ffmpeg, yt-dlp (für YouTube zusätzlich Deno), Python ≥ 3.10. Kein Auto-Update (Fremd-Marktplatz).
 
+Geprüft, nicht installiert:
+- `unslop-anything` (npm, MIT): nur der statische Prüfer ist übernommen, als Skill `ui-pruefer` (Kopie mit Prüfsumme). Installer und Hook nicht, nie `npx unslop-anything` (20.12.2026).
+- `pierridotite/mobile-agent-testers` (MIT, Claude-Code-Plugin): 20 Agenten testen eine Handy-App auf Emulatoren in GitHub Actions. Erst sinnvoll, wenn es eine echte App gibt (um8/Capacitor). Kosten: auf privaten Repos zählen macOS-Minuten zehnfach, je Telefon etwa 0,14–0,50 $ Modell; Claude-Token als GitHub-Secret nötig. Für Websites gibt es `web-agent-testers` vom selben Autor (ungeprüft) (20.12.2026).
+
 Konto-Plugins (claude.ai-Katalog, gelten lokal und in der Cloud, nichts zu kopieren):
 - `github` (offizieller GitHub-MCP), `searchfit-seo`, `marketing`, `design`, `figma`, `anthropic-skills`
 
