@@ -1,0 +1,53 @@
+---
+name: effekte-katalog
+description: "Deutsche Statusliste für Mikrointeraktionen und Website-Effekte (aus Reels gesammelt): was erlaubt ist, mit welcher Auflage, was verboten ist. Trigger: „mehr Wow“, Animation oder Übergang einbauen, Effektname aus einem Reel (Liquid glass, Odometer, Toast-Stack …), Design-Prüfung von Bewegung."
+---
+
+# Effekte-Katalog
+
+Vokabular, keine Aufforderung. Standard ist **kein Effekt**. Ein Effekt kommt nur, wenn er eine vom Nutzer ausgelöste Zustandsänderung erklärt. Projektregeln gehen vor (evently ADR-009, 068 CLAUDE.md, Steve). Umsetzung und Feinschliff: `emil-design-eng`, `apple-design`, `review-animations`; Namen finden: `animation-vocabulary`.
+
+## Grundsätze
+
+- **Häufig Genutztes nicht animieren**: Befehlsleiste, Menüs, Tastenkürzel sofort.
+- **Fitts**: oft gebrauchte Ziele groß und nah.
+- **Hick**: weniger Auswahl, schnellere Entscheidung. Menüs kürzen.
+- **Doherty**: Antwort in unter 400 ms (optimistisch anzeigen, Ladezustand). Das ist eine Antwortzeit, keine Animationsdauer.
+
+## Erlaubt mit Auflage
+
+| Effekt | Auflage |
+|---|---|
+| Pulse to confirm (Erfolg kurz pulsieren) | einmal, nie als Schleife, Text bleibt („Gespeichert“) |
+| Shared-Layout-Expand (dasselbe Element wächst) | nur `transform` bzw. View Transitions |
+| Fokus stagen (Rest abdunkeln) | nur bei Dialogen: `<dialog>`, Fokusfalle, Escape, Kontrast |
+| Checkmark draw | zusätzlich Text, nicht nur das Zeichen |
+| Delete collapse (Zeile klappt zu) | Fokus danach setzen, Rückgängig anbieten |
+| Toast-Stack | `role=status`, nicht für Fehler mit Handlungsbedarf, nicht zu schnell weg |
+| Drag-Lift (Karte hebt sich) | Schatten ohne Glow, Alternative ohne Ziehen (WCAG 2.5.7) |
+| Swipe-Actions | sichtbarer Knopf als Alternative (WCAG 2.5.1) |
+| Rubber-band an Kanten | nur an echten Grenzen, lieber nativ |
+| Dark-mode wipe | nur nutzerausgelöst, bei reduzierter Bewegung sofort |
+| Zahlen-Odometer | nur echte Werte von alt nach neu; Hochzählen beim Laden nur wo das Projekt es will (Steve); Endwert im DOM |
+| Icon-Crossfade mit Blur | nur wo Icons erlaubt sind (evently: keine Symbole) |
+| Masken-Reveal | nie scrollgesteuert, Inhalt ohne JS sichtbar |
+| Carousel depth | Pause, Tastatur, kein Autoplay, Tiefe bei reduzierter Bewegung aus |
+| Avatar-Fan-out | nur mit echten Fotos |
+
+## Kennen, nicht bauen
+
+Liquid glass (Glassmorphism), Glass shatter, Flashlight mode (versteckt Inhalt), Follow text, Photo trail, Pond ripple, Text-Decode (Screenreader liest Zeichensalat), Sunset scroll (Verlauf, Kontrast wandert), Pour scroll (Inhalt erst beim Scrollen), Book flip, Silk page.
+
+## Leitplanken
+
+1. Inhalt ist in Ruhe sichtbar, ohne JS und ohne Scrollen. Kein Scroll-Jacking.
+2. Jeder Effekt hat einen Rückfall für `prefers-reduced-motion`; wo das Projekt es verlangt, zusätzlich einen Schalter.
+3. Nur `transform` und `opacity`, kein großflächiger Blur. 120 bis 300 ms, unterbrechbar, blockiert nie die Eingabe.
+4. Keine Endlosschleifen; was länger als 5 s läuft, braucht Pause. Kein Blitzen.
+5. Nichts nur mit Maus. Gesten brauchen eine sichtbare Alternative für Tastatur und Touch.
+6. Screenreader: echter Text im DOM, Toasts über Live-Region, Fokus nach Löschen und Aufklappen setzen.
+7. Kein Glas, kein Glow, kein Verlauf, keine Deko-Icons, nur echte Zahlen.
+8. Keine neue Bibliothek ohne Rückfrage (Automatisierung: Lizenzprüfung). Keinen Code aus Reels kopieren.
+9. Prüfen: axe, Playwright mit `reducedMotion: 'reduce'`, ein Bild ohne JS, `ui-pruefer`.
+
+Quelle: Reels, die Titus am 20.12.2026 geschickt hat, eingeordnet mit Zweitprüfung. Namen aus Reels sind keine festen Fachbegriffe.
