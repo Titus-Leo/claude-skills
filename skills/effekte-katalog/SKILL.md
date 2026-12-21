@@ -43,9 +43,19 @@ Vokabular, keine Aufforderung. Standard ist **kein Effekt**. Ein Effekt kommt nu
 | Federnder Schalter | echter Schalter (`role=switch`), Zustand auch ohne Bewegung erkennbar |
 | Herz mit Pop (und Vibration) | Pop klein, Vibration nur wo das Gerät es kann und nie als einzige Rückmeldung |
 
+## Glas (Titus 21.12.2026: nicht mehr pauschal verboten)
+
+Glas ist erlaubt, wenn es etwas zeigt: Dahinter liegt wirklich ein Foto, ein Video oder Inhalt, der durchscrollt. Ältere Zeilen „kein Glas“ in Projektregeln (evently ADR-009, Rheinlich, Zeche) heißen seitdem „kein Deko-Glas“. 068 bleibt, wie es ist.
+
+- **Passt:** fester Kopf oder Leiste über scrollendem Inhalt, Bedienelemente auf Foto oder Video, ein Dialog über einer Karte.
+- **KI-Muster, nicht bauen:** Glas auf jeder Karte, Glas vor einfarbiger Fläche, Glas auf Glas, bunte Farbkleckse nur als Hintergrund fürs Glas, Leuchtrand, Regenbogenkante.
+- Höchstens eine Glasebene je Ansicht. Formulare, Tabellen und lange Texte stehen auf fester Fläche.
+- Kontrast 4,5:1 auch über der hellsten und dunkelsten Stelle dahinter, notfalls die Tönung dichter machen.
+- Feste Farbe als Rückfall ohne `backdrop-filter` und bei `prefers-reduced-transparency`. Blur klein halten und nicht animieren, am Handy prüfen.
+
 ## Kennen, nicht bauen
 
-Liquid glass (Glassmorphism), Glass shatter, Flashlight mode (versteckt Inhalt), Follow text, Photo trail, Pond ripple, Text-Decode (Screenreader liest Zeichensalat), Sunset scroll (Verlauf, Kontrast wandert), Pour scroll (Inhalt erst beim Scrollen), Book flip, Silk page.
+Glass shatter, Flashlight mode (versteckt Inhalt), Follow text, Photo trail, Pond ripple, Text-Decode (Screenreader liest Zeichensalat), Sunset scroll (Verlauf, Kontrast wandert), Pour scroll (Inhalt erst beim Scrollen), Book flip, Silk page.
 
 ## Leitplanken
 
@@ -55,7 +65,7 @@ Liquid glass (Glassmorphism), Glass shatter, Flashlight mode (versteckt Inhalt),
 4. Keine Endlosschleifen; was länger als 5 s läuft, braucht Pause. Kein Blitzen.
 5. Nichts nur mit Maus. Gesten brauchen eine sichtbare Alternative für Tastatur und Touch.
 6. Screenreader: echter Text im DOM, Toasts über Live-Region, Fokus nach Löschen und Aufklappen setzen.
-7. Kein Glas, kein Glow, kein Verlauf, keine Deko-Icons, nur echte Zahlen.
+7. Glas nur nach dem Abschnitt „Glas“, kein Glow, kein Verlauf, keine Deko-Icons, nur echte Zahlen.
 8. Keine neue Bibliothek ohne Rückfrage (Automatisierung: Lizenzprüfung). Keinen Code aus Reels kopieren.
 9. Prüfen: axe, Playwright mit `reducedMotion: 'reduce'`, ein Bild ohne JS, `ui-pruefer`.
 
