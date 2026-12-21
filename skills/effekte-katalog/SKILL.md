@@ -13,6 +13,10 @@ Vokabular, keine Aufforderung. Standard ist **kein Effekt**. Ein Effekt kommt nu
 - **Fitts**: oft gebrauchte Ziele groß und nah.
 - **Hick**: weniger Auswahl, schnellere Entscheidung. Menüs kürzen.
 - **Doherty**: Antwort in unter 400 ms (optimistisch anzeigen, Ladezustand). Das ist eine Antwortzeit, keine Animationsdauer.
+- **Jakob**: Bekanntes Muster nehmen (Filter, Kalender, Warenkorb), Eigenes nur in der Gestaltung.
+- **Miller**: lange Listen in kleine Gruppen teilen.
+- **Peak-End**: Der letzte Schritt bleibt hängen. Bestätigung nach Buchung oder Bewerbung sorgfältig gestalten, dort darf ein Effekt sein.
+- **Verlauf**: schnell los, weich aus (ease-out) beim Erscheinen. Gestaffelt höchstens 5 Elemente mit 30 bis 60 ms Abstand, nie auf langen Listen.
 
 ## Erlaubt mit Auflage
 
@@ -69,4 +73,4 @@ Glass shatter, Flashlight mode (versteckt Inhalt), Follow text, Photo trail, Pon
 8. Keine neue Bibliothek ohne Rückfrage (Automatisierung: Lizenzprüfung). Keinen Code aus Reels kopieren.
 9. Prüfen: axe, Playwright mit `reducedMotion: 'reduce'`, ein Bild ohne JS, `ui-pruefer`.
 
-Quelle: Reels, die Titus am 20.12.2026 geschickt hat (Knopf-Rückmeldungen aus einem weiteren Reel am selben Tag), eingeordnet mit Zweitprüfung. Namen aus Reels sind keine festen Fachbegriffe.
+Quelle: Reels, die Titus am 20.12.2026 geschickt hat (Knopf-Rückmeldungen aus einem weiteren Reel am selben Tag, vier Grundsätze aus zwei Reels vom 20. und 21.12.), eingeordnet mit Zweitprüfung. Namen aus Reels sind keine festen Fachbegriffe.
