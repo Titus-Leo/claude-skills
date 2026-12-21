@@ -13,6 +13,10 @@ Vokabular, keine Aufforderung. Standard ist **kein Effekt**. Ein Effekt kommt nu
 - **Fitts**: oft gebrauchte Ziele groß und nah.
 - **Hick**: weniger Auswahl, schnellere Entscheidung. Menüs kürzen.
 - **Doherty**: Antwort in unter 400 ms (optimistisch anzeigen, Ladezustand). Das ist eine Antwortzeit, keine Animationsdauer.
+- **Jakob**: Bekanntes Muster nehmen (Filter, Kalender, Warenkorb), Eigenes nur in der Gestaltung.
+- **Miller**: lange Listen in kleine Gruppen teilen.
+- **Peak-End**: Der letzte Schritt bleibt hängen. Bestätigung nach Buchung oder Bewerbung sorgfältig gestalten, dort darf ein Effekt sein.
+- **Verlauf**: schnell los, weich aus (ease-out) beim Erscheinen. Gestaffelt höchstens 5 Elemente mit 30 bis 60 ms Abstand, nie auf langen Listen.
 
 ## Erlaubt mit Auflage
 
@@ -33,10 +37,29 @@ Vokabular, keine Aufforderung. Standard ist **kein Effekt**. Ein Effekt kommt nu
 | Masken-Reveal | nie scrollgesteuert, Inhalt ohne JS sichtbar |
 | Carousel depth | Pause, Tastatur, kein Autoplay, Tiefe bei reduzierter Bewegung aus |
 | Avatar-Fan-out | nur mit echten Fotos |
+| Spinner wird Haken | Knopf behält die Breite, Ergebnis zusätzlich als Text, Fehler ebenso sichtbar |
+| Halten zum Bestätigen (Balken füllt sich) | nur für Folgenschweres, Tastatur und Screenreader brauchen einen normalen Weg (WCAG 2.5.1) |
+| Wischen zum Bestätigen | wie Halten: immer auch ein Knopf |
+| Wackeln bei falscher Eingabe | einmal, kurz, Fehlertext bleibt stehen, bei reduzierter Bewegung nur Text |
+| „Kopiert“ kurz anzeigen | etwa 1 bis 2 s, Ansage über Live-Region |
+| Gesperrter Knopf nennt den Grund | Grund als sichtbarer Text oder `aria-describedby`, nicht nur Tooltip |
+| Plus öffnet wenige Aktionen | höchstens drei, mit Text, Escape schließt, Fokus zurück |
+| Federnder Schalter | echter Schalter (`role=switch`), Zustand auch ohne Bewegung erkennbar |
+| Herz mit Pop (und Vibration) | Pop klein, Vibration nur wo das Gerät es kann und nie als einzige Rückmeldung |
+
+## Glas (Titus 21.12.2026: nicht mehr pauschal verboten)
+
+Glas ist erlaubt, wenn es etwas zeigt: Dahinter liegt wirklich ein Foto, ein Video oder Inhalt, der durchscrollt. Ältere Zeilen „kein Glas“ in Projektregeln (evently ADR-009, Rheinlich, Zeche) heißen seitdem „kein Deko-Glas“. 068 bleibt, wie es ist.
+
+- **Passt:** fester Kopf oder Leiste über scrollendem Inhalt, Bedienelemente auf Foto oder Video, ein Dialog über einer Karte.
+- **KI-Muster, nicht bauen:** Glas auf jeder Karte, Glas vor einfarbiger Fläche, Glas auf Glas, bunte Farbkleckse nur als Hintergrund fürs Glas, Leuchtrand, Regenbogenkante.
+- Höchstens eine Glasebene je Ansicht. Formulare, Tabellen und lange Texte stehen auf fester Fläche.
+- Kontrast 4,5:1 auch über der hellsten und dunkelsten Stelle dahinter, notfalls die Tönung dichter machen.
+- Feste Farbe als Rückfall ohne `backdrop-filter` und bei `prefers-reduced-transparency`. Blur klein halten und nicht animieren, am Handy prüfen.
 
 ## Kennen, nicht bauen
 
-Liquid glass (Glassmorphism), Glass shatter, Flashlight mode (versteckt Inhalt), Follow text, Photo trail, Pond ripple, Text-Decode (Screenreader liest Zeichensalat), Sunset scroll (Verlauf, Kontrast wandert), Pour scroll (Inhalt erst beim Scrollen), Book flip, Silk page.
+Glass shatter, Flashlight mode (versteckt Inhalt), Follow text, Photo trail, Pond ripple, Text-Decode (Screenreader liest Zeichensalat), Sunset scroll (Verlauf, Kontrast wandert), Pour scroll (Inhalt erst beim Scrollen), Book flip, Silk page.
 
 ## Leitplanken
 
@@ -46,8 +69,8 @@ Liquid glass (Glassmorphism), Glass shatter, Flashlight mode (versteckt Inhalt),
 4. Keine Endlosschleifen; was länger als 5 s läuft, braucht Pause. Kein Blitzen.
 5. Nichts nur mit Maus. Gesten brauchen eine sichtbare Alternative für Tastatur und Touch.
 6. Screenreader: echter Text im DOM, Toasts über Live-Region, Fokus nach Löschen und Aufklappen setzen.
-7. Kein Glas, kein Glow, kein Verlauf, keine Deko-Icons, nur echte Zahlen.
+7. Glas nur nach dem Abschnitt „Glas“, kein Glow, kein Verlauf, keine Deko-Icons, nur echte Zahlen.
 8. Keine neue Bibliothek ohne Rückfrage (Automatisierung: Lizenzprüfung). Keinen Code aus Reels kopieren.
 9. Prüfen: axe, Playwright mit `reducedMotion: 'reduce'`, ein Bild ohne JS, `ui-pruefer`.
 
-Quelle: Reels, die Titus am 20.12.2026 geschickt hat, eingeordnet mit Zweitprüfung. Namen aus Reels sind keine festen Fachbegriffe.
+Quelle: Reels, die Titus am 20.12.2026 geschickt hat (Knopf-Rückmeldungen aus einem weiteren Reel am selben Tag, vier Grundsätze aus zwei Reels vom 20. und 21.12.), eingeordnet mit Zweitprüfung. Namen aus Reels sind keine festen Fachbegriffe.
