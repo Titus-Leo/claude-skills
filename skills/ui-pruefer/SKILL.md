@@ -15,6 +15,15 @@ node ~/.claude/skills/ui-pruefer/scripts/detect.js <ordner> --platform web --jso
 node ~/.claude/skills/ui-pruefer/scripts/detect.js --list-rules
 ```
 
+Sichtprüfung im Browser (wiederkehrend, daher als Skript; nur lesen, nur eigene Seiten lokal):
+
+```bash
+node ~/.claude/skills/ui-pruefer/scripts/sicht.cjs --dir dist --out /tmp/sicht / /kontakt   # eigener Server auf dem Build-Ordner
+node ~/.claude/skills/ui-pruefer/scripts/sicht.cjs --url http://localhost:4321 --out /tmp/sicht /
+```
+
+Bilder je Breite (390, 1280; `--breiten`), mit und ohne JS, mit reduzierter Bewegung (`--bewegung 1` ergänzt einen JS-Lauf ohne); meldet Überlauf, Text, der in Ruhe unsichtbar ist (Opazität ~0, z. B. Einblenden beim Scrollen, oder zugeklappt mit Höhe 0), Konsolenfehler und die `dom-probe` (Namen, Zielgrößen, Kontrast). `bericht.json` im Ausgabeordner. Blind für Text unter `aria-hidden` und per `clip-path` Verstecktes: dort die Bilder ansehen. Findet der Server eine Seite nicht, Pfad prüfen statt raten. Passt Playwright nicht zum Chromium: `CHROMIUM_PATH` setzen.
+
 Liest `.astro`, `.html`, `.tsx`/`.ts`, `.vue`, `.svelte`, `.blade.php`, Templates, `.css`/`.scss`, Tailwind-Klassen. Angular-Templates nicht erprobt. Große Repos mit `timeout 120` starten.
 
 Ausnahmen je Repo in `.unslop-anything/config.json` (`{"ignoreRules": [...], "ignorePaths": [...]}`), Ordner sonst nicht anlegen. Bekannt:
