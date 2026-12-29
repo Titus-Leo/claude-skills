@@ -1,6 +1,6 @@
 ---
 name: effekte-katalog
-description: "Deutsche Statusliste für Mikrointeraktionen und Website-Effekte (aus Reels gesammelt): was erlaubt ist, mit welcher Auflage, was verboten ist. Trigger: „mehr Wow“, Animation oder Übergang einbauen, Effektname aus einem Reel (Liquid glass, Odometer, Toast-Stack …), Design-Prüfung von Bewegung."
+description: "Deutsche Statusliste für Mikrointeraktionen und Website-Effekte (aus Reels gesammelt): was erlaubt ist, mit welcher Auflage, was verboten ist. Trigger: „mehr Wow“, Animation oder Übergang einbauen, CSS-Feinschliff (Ecken, Rahmen, Farben, Höhen), Effektname aus einem Reel (Liquid glass, Odometer, Toast-Stack …), Design-Prüfung von Bewegung."
 ---
 
 # Effekte-Katalog
@@ -57,6 +57,21 @@ Glas ist erlaubt, wenn es etwas zeigt: Dahinter liegt wirklich ein Foto, ein Vid
 - Kontrast 4,5:1 auch über der hellsten und dunkelsten Stelle dahinter, notfalls die Tönung dichter machen.
 - Feste Farbe als Rückfall ohne `backdrop-filter` und bei `prefers-reduced-transparency`. Blur klein halten und nicht animieren, am Handy prüfen.
 
+## Feinschliff in CSS (Titus 27.12.2026: „immer beachten“)
+
+Gilt für jede Oberfläche, die neu gebaut oder angefasst wird. Farben weiter über die Farbrollen des Projekts.
+
+1. **Ecken ineinander**: Innenradius = Außenradius minus Innenabstand (24 außen, 8 Abstand, 16 innen), nie unter 0.
+2. **Rahmen halbtransparent** statt fester Farbe, dann passt er auf jeden Untergrund.
+3. **Farbstufen in OKLCH** ableiten, nicht in HSL: gleiche Helligkeit sieht auch gleich hell aus. Kontrast trotzdem messen.
+4. **Verlauf**, falls das Projekt einen erlaubt, mit `in oklab` oder `in oklch`, sonst wird die Mitte grau.
+5. **Icon-Strichstärke** passt zum Schriftgewicht daneben.
+6. **Wischbare Reihe** am Rand mit `mask-image` ausblenden, nur auf der Seite, auf der es weitergeht.
+7. **Icon-Wechsel** weich überblenden (Tabelle oben, Icon-Crossfade).
+8. **Dunkle Ansicht**: höhere Ebenen werden heller, Schatten trägt dort kaum.
+9. **Volle Höhe** nie mit nacktem `100vh`: `svh` für Startbilder (springt nicht), `dvh` für Dialoge und App-Ansichten.
+10. **Produktfoto mit weißem Grund** auf heller Fläche mit `mix-blend-mode: multiply`; auf dunkler Fläche freistellen.
+
 ## Kennen, nicht bauen
 
 Glass shatter, Flashlight mode (versteckt Inhalt), Follow text, Photo trail, Pond ripple, Text-Decode (Screenreader liest Zeichensalat), Sunset scroll (Verlauf, Kontrast wandert), Pour scroll (Inhalt erst beim Scrollen), Book flip, Silk page.
@@ -73,4 +88,4 @@ Glass shatter, Flashlight mode (versteckt Inhalt), Follow text, Photo trail, Pon
 8. Keine neue Bibliothek ohne Rückfrage (Automatisierung: Lizenzprüfung). Keinen Code aus Reels kopieren.
 9. Prüfen: axe, Playwright mit `reducedMotion: 'reduce'`, ein Bild ohne JS, `ui-pruefer`.
 
-Quelle: Reels, die Titus am 20.12.2026 geschickt hat (Knopf-Rückmeldungen aus einem weiteren Reel am selben Tag, vier Grundsätze aus zwei Reels vom 20. und 21.12.), eingeordnet mit Zweitprüfung. Namen aus Reels sind keine festen Fachbegriffe.
+Quelle: Reels, die Titus am 20.12.2026 geschickt hat (Knopf-Rückmeldungen aus einem weiteren Reel am selben Tag, vier Grundsätze aus zwei Reels vom 20. und 21.12., Feinschliff in CSS aus einem Reel vom 27.12.), eingeordnet mit Zweitprüfung. Namen aus Reels sind keine festen Fachbegriffe.
