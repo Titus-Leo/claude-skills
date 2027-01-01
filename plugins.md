@@ -20,6 +20,7 @@ Fremd:
 Geprüft, nicht installiert:
 - `unslop-anything` (npm, MIT): nur der statische Prüfer ist übernommen, als Skill `ui-pruefer` (Kopie mit Prüfsumme). Installer und Hook nicht, nie `npx unslop-anything` (20.12.2026).
 - `pierridotite/mobile-agent-testers` (MIT, Claude-Code-Plugin): 20 Agenten testen eine Handy-App auf Emulatoren in GitHub Actions. Erst sinnvoll, wenn es eine echte App gibt (um8/Capacitor). Kosten: auf privaten Repos zählen macOS-Minuten zehnfach, je Telefon etwa 0,14–0,50 $ Modell; Claude-Token als GitHub-Secret nötig. Für Websites gibt es `web-agent-testers` vom selben Autor (ungeprüft) (20.12.2026).
+- `marmbiz/humanizer-de` (MIT, Musterkatalog CC BY-SA 4.0, 262 Sterne): bester gefundener deutscher Skill gegen KI-Ton, kein Netzaufruf in den Skripten gefunden. Nicht als Ganzes übernommen (118 KB Musterkatalog, 19 Skripte), die fehlenden Regeln stehen in `unslop`. `blader/humanizer` ist das englische Original (nur englische Texte) (01.01.2027).
 
 Konto-Plugins (claude.ai-Katalog, gelten lokal und in der Cloud, nichts zu kopieren):
 - `github` (offizieller GitHub-MCP), `searchfit-seo`, `marketing`, `design`, `figma`, `anthropic-skills`
