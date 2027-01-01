@@ -45,6 +45,11 @@ Vokabular, keine Aufforderung. Standard ist **kein Effekt**. Ein Effekt kommt nu
 | Gesperrter Knopf nennt den Grund | Grund als sichtbarer Text oder `aria-describedby`, nicht nur Tooltip |
 | Plus öffnet wenige Aktionen | höchstens drei, mit Text, Escape schließt, Fokus zurück |
 | Federnder Schalter | echter Schalter (`role=switch`), Zustand auch ohne Bewegung erkennbar |
+| Reiter-Markierung gleitet zum neuen Reiter | ein Element, das wandert; der aktive Reiter bleibt ohne Bewegung erkennbar (`aria-selected`) |
+| Schritt kommt aus der Laufrichtung | Weiter von rechts, Zurück von links, höchstens 2 rem Weg, bei reduzierter Bewegung nur überblenden |
+| Nachbarn weichen beim Ziehen aus | freie Lücke zeigt das Ziel, Alternative ohne Ziehen (Hoch/Runter-Knopf) |
+| Umsortieren gleitet | nur bei kurzen Listen und wenn der Nutzer sortiert; der Fokus bleibt am Element |
+| Rückgängig an derselben Stelle | Zeile kommt genau dort zurück, wo sie war, und bekommt den Fokus |
 | Herz mit Pop (und Vibration) | Pop klein, Vibration nur wo das Gerät es kann und nie als einzige Rückmeldung |
 
 ## Glas (Titus 21.12.2026: nicht mehr pauschal verboten)
@@ -74,13 +79,13 @@ Gilt für jede Oberfläche, die neu gebaut oder angefasst wird. Farben weiter ü
 
 ## Kennen, nicht bauen
 
-Glass shatter, Flashlight mode (versteckt Inhalt), Follow text, Photo trail, Pond ripple, Text-Decode (Screenreader liest Zeichensalat), Sunset scroll (Verlauf, Kontrast wandert), Pour scroll (Inhalt erst beim Scrollen), Book flip, Silk page.
+Mauslicht auf Karten (Glow), magnetische Knöpfe und Beschriftung erst beim Hover (am Handy unsichtbar), Ladebildschirm oder Logo-Intro vor dem Inhalt, Glass shatter, Flashlight mode (versteckt Inhalt), Follow text, Photo trail, Pond ripple, Text-Decode (Screenreader liest Zeichensalat), Sunset scroll (Verlauf, Kontrast wandert), Pour scroll (Inhalt erst beim Scrollen), Book flip, Silk page.
 
 ## Leitplanken
 
 1. Inhalt ist in Ruhe sichtbar, ohne JS und ohne Scrollen. Kein Scroll-Jacking.
 2. Jeder Effekt hat einen Rückfall für `prefers-reduced-motion`; wo das Projekt es verlangt, zusätzlich einen Schalter.
-3. Nur `transform` und `opacity`, kein großflächiger Blur. 120 bis 300 ms, unterbrechbar, blockiert nie die Eingabe.
+3. Nur `transform` und `opacity`, kein großflächiger Blur. 120 bis 300 ms, blockiert nie die Eingabe. **Mitten drin umkehrbar**: Wer während der Bewegung zurücktippt, startet vom jetzigen Stand, nicht vom Anfang (CSS-Transition statt Keyframes, WAAPI `reverse()` oder Feder).
 4. Keine Endlosschleifen; was länger als 5 s läuft, braucht Pause. Kein Blitzen.
 5. Nichts nur mit Maus. Gesten brauchen eine sichtbare Alternative für Tastatur und Touch.
 6. Screenreader: echter Text im DOM, Toasts über Live-Region, Fokus nach Löschen und Aufklappen setzen.
@@ -88,4 +93,4 @@ Glass shatter, Flashlight mode (versteckt Inhalt), Follow text, Photo trail, Pon
 8. Keine neue Bibliothek ohne Rückfrage (Automatisierung: Lizenzprüfung). Keinen Code aus Reels kopieren.
 9. Prüfen: axe, Playwright mit `reducedMotion: 'reduce'`, ein Bild ohne JS, `ui-pruefer`.
 
-Quelle: Reels, die Titus am 20.12.2026 geschickt hat (Knopf-Rückmeldungen aus einem weiteren Reel am selben Tag, vier Grundsätze aus zwei Reels vom 20. und 21.12., Feinschliff in CSS aus einem Reel vom 27.12.), eingeordnet mit Zweitprüfung. Namen aus Reels sind keine festen Fachbegriffe.
+Quelle: Reels, die Titus am 20.12.2026 geschickt hat (Knopf-Rückmeldungen aus einem weiteren Reel am selben Tag, vier Grundsätze aus zwei Reels vom 20. und 21.12., Feinschliff in CSS aus einem Reel vom 27.12., 13 Mikroanimationen aus einem Reel vom 30.12.), eingeordnet mit Zweitprüfung. Namen aus Reels sind keine festen Fachbegriffe.
